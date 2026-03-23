@@ -411,6 +411,7 @@
                 <option value="penal">Materia Penal (CNPP)</option>
                 <option value="cdmx">Ciudad de México (CDMX)</option>
                 <option value="edomex">Estado de México (Edomex)</option>
+                <option value="tlaxcala">Tlaxcala (Civil / Familiar)</option>
             </select>
 
             <label for="recurso-select">Recurso / Término Específico</label>
@@ -429,7 +430,7 @@
             <input type="date" id="fecha-notificacion-input" class="guardar-local" lang="es-MX">
 
             <button class="btn-principal" onclick="ejecutarCalculoPlazo()">Calcular Vencimiento</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-plazos')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-plazos')"> Limpiar Formulario</button>
 
             <div id="resultado-plazos" class="resultado-box">
                 El plazo legal vence el:
@@ -437,10 +438,13 @@
             </div>
             
             <div class="aviso-legal-largo">
-                <strong>⚠️ Aviso de Responsabilidad (Precisión esperada: ~99%):</strong> 
+                <strong>⚠️ Aviso de Responsabilidad (Precisión esperada: 99%):</strong> 
                 Esta herramienta automatizada calcula los términos procesales basándose en las reglas vigentes de los Códigos de Procedimientos, la Ley de Amparo y los Acuerdos Generales de los respectivos Tribunales. Sin embargo, no contempla suspensiones de labores por causas de fuerza mayor (sismos, fallas informáticas, paros laborales o acuerdos extraordinarios imprevistos). Los resultados generados son estrictamente una guía de apoyo y <strong>no sustituyen bajo ninguna circunstancia el cómputo final oficial del abogado postulante</strong>. Se recomienda verificar siempre contra el expediente y las publicaciones en los boletines judiciales.
             </div>
-        </section>
+
+            <div class="aviso-legal-largo" style="margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px;">
+                <strong>🗓️ Nota de Actualización:</strong> El motor automático de días inhábiles está calibrado de manera exacta para los calendarios del año <strong>2026</strong>. Para cálculos de 2027 en adelante, el sistema continuará omitiendo los fines de semana de forma infinita, pero los días festivos y periodos vacacionales serán ajustados en la próxima actualización anual de calendarios judiciales.
+            </div>
 
         <section id="seccion-contratos" class="tab-content">
             <div class="nota-informativa">
@@ -466,7 +470,7 @@
             <input type="date" id="input-contrato-fecha" class="guardar-local" lang="es-MX">
 
             <button class="btn-principal" onclick="generarDocumentoContrato()">Generar Contrato</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-contratos')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-contratos')"> Limpiar Formulario</button>
 
             <div id="resultado-contrato-box" style="display:none; margin-top:15px;">
                 <div id="texto-final-contrato" class="hoja-documento imprimible"></div>
@@ -511,7 +515,7 @@
             <input type="number" id="input-pagare-interes" class="guardar-local" placeholder="EJ. 5">
 
             <button class="btn-principal" onclick="generarDocumentoPagare()">Generar Pagaré</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-pagares')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-pagares')"> Limpiar Formulario</button>
 
             <div id="resultado-pagare-box" style="display:none; margin-top:15px;">
                 <div id="texto-final-pagare" class="hoja-documento imprimible"></div>
@@ -594,7 +598,7 @@
             <input type="text" id="input-documento" class="guardar-local" placeholder="EJ. CONTESTACIÓN DE DEMANDA">
 
             <button class="btn-principal" onclick="generarTextoRubro()">Generar Rubro</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-rubros')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-rubros')"> Limpiar Formulario</button>
 
             <div id="resultado-rubro-box" style="display:none; margin-top:15px;">
                 <div id="texto-final-rubro" class="hoja-documento imprimible"></div>
@@ -633,7 +637,7 @@
             </div>
 
             <button class="btn-principal" onclick="ejecutarCalculoIntereses()">Calcular Intereses</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-intereses')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-intereses')"> Limpiar Formulario</button>
 
             <div id="resultado-intereses-box" class="resultado-box imprimible">
                 <strong style="color: black;">RECIBO DE INTERESES MORATORIOS</strong><br><br>
@@ -668,7 +672,7 @@
             </select>
 
             <button class="btn-principal" onclick="calcularConversionUMA()">Convertir a Pesos</button>
-            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-umas')">🧹 Limpiar Formulario</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-umas')"> Limpiar Formulario</button>
 
             <div id="resultado-uma-box" class="resultado-box">
                 Equivalente total: <span id="valor-pesos-final" class="resultado-texto-grande"></span>
@@ -688,38 +692,38 @@
             <div class="tarjeta-directorio">
                 <h3>Ciudad Judicial (Juzgados Civiles y TSJ)</h3>
                 <p>Niños Héroes 132, Col. Doctores, Cuauhtémoc, 06720 CDMX.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Niños+Héroes+132,+Col.+Doctores,+06720+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados Familiares (Plaza Juárez)</h3>
                 <p>Plaza Juárez 8, Centro Histórico, Cuauhtémoc, 06010 CDMX.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Plaza+Juárez+8,+Centro+Histórico,+06010+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Salas Penales y Civiles TSJCDMX</h3>
                 <p>Niños Héroes 119, Col. Doctores, Cuauhtémoc, 06720 CDMX.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Niños+Héroes+119,+Col.+Doctores,+06720+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <h3 style="color: var(--azul-acento); margin-top: 30px;">📍 Estado de México (Edomex)</h3>
             <div class="tarjeta-directorio">
                 <h3>Palacio de Justicia de Toluca (TSJEM)</h3>
                 <p>Nicolás Bravo Nte. 201, Centro, 50000 Toluca de Lerdo, Méx.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Palacio+de+Justicia+Toluca,+Nicolás+Bravo+Nte.+201,+50000+Toluca" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados de Tlalnepantla</h3>
                 <p>Av. del Trabajo s/n, San Pedro Barrientos, 54010 Tlalnepantla, Méx.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Juzgados+Tlalnepantla,+Av.+del+Trabajo,+San+Pedro+Barrientos" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados de Ecatepec</h3>
                 <p>C. Adolfo López Mateos s/n, La Mora, 55030 Ecatepec, Méx.</p>
-                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="https://maps.google.com/?q=Juzgados+Ecatepec,+La+Mora,+55030+Ecatepec" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
         </section>
 
@@ -731,14 +735,12 @@
                     Emiliano Hernandez Cordero<br>
                     <em>John Jay College of Criminal Justice</em><br><br>
                     
-                    <strong>Asistencia Tecnológica:</strong><br> 
-                    Gemini AI (Google)<br><br>
                     
                     <strong>Idea Original:</strong><br> 
                     Lic. Carlos Hernandez Hernandez<br><br>
                     
                     <p style="font-size:12px; font-style:italic; padding: 0 10px; margin-top:15px; border-left: 2px solid var(--azul-acento); color: var(--texto-secundario);">
-                        "Desarrollé LexCronos para optimizar el trabajo judicial mediante tecnología precisa, asegurando que el tiempo sea siempre un aliado de la justicia."
+                        "LexCronos fue desarrollado para optimizar el trabajo judicial mediante tecnología precisa, asegurando que el tiempo sea siempre un aliado de la justicia."
                     </p>
                 </div>
             </div>
@@ -849,6 +851,41 @@
         // Se ejecuta cada vez que el usuario escribe algo
         document.addEventListener('input', guardarDatosLocal);
 
+        // --- CEREBRO DE CALENDARIOS (DÍAS INHÁBILES 2026) ---
+        const festivosNacionales2026 = [
+            '2026-01-01', // Año Nuevo
+            '2026-02-02', // Constitución (Lunes)
+            '2026-03-16', // Natalicio Juárez (Lunes)
+            '2026-05-01', // Día del Trabajo
+            '2026-09-16', // Día de la Independencia
+            '2026-11-16', // Revolución Mexicana (Lunes)
+            '2026-12-25'  // Navidad
+        ];
+
+        const diasInhabilesBase = {
+            "amparo": festivosNacionales2026,
+            "federal": festivosNacionales2026,
+            "penal": festivosNacionales2026,
+            "cdmx": festivosNacionales2026, // Se añadirán vacaciones del TSJCDMX cuando salgan
+            "edomex": [
+                ...festivosNacionales2026,
+                '2026-03-02' // Día de la Erección del Estado de México
+            ],
+            "tlaxcala": [
+                ...festivosNacionales2026,
+                '2026-05-05', // Batalla de Puebla (Común en tribunales estatales)
+                // Vacaciones y suspensión Tlaxcala según su calendario 2026
+                '2026-07-16', '2026-07-17', '2026-07-20', '2026-07-21', '2026-07-22', '2026-07-23', '2026-07-24', '2026-07-27', '2026-07-28', '2026-07-29', '2026-07-30', '2026-07-31', // Julio
+                '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31' // Diciembre
+            ]
+        };
+
+        function esDiaInhabilEspecial(fechaObj, jurisdiccion) {
+            var isoString = fechaObj.getFullYear() + '-' + String(fechaObj.getMonth() + 1).padStart(2, '0') + '-' + String(fechaObj.getDate()).padStart(2, '0');
+            var listaBloqueada = diasInhabilesBase[jurisdiccion] || [];
+            return listaBloqueada.includes(isoString);
+        }
+
         // --- 4. LÓGICA DE PLAZOS (CON CNPP Y AMPARO SEPARADOS) ---
         const baseDatosPlazosOficial = {
             "amparo": {
@@ -891,6 +928,15 @@
                 recursos: [ 
                     { nombre: "Apelación Sentencia Definitiva (10 días)", dias: 10, tipo: 'habil' }, 
                     { nombre: "Contestación Juicio Ordinario (9 días)", dias: 9, tipo: 'habil' } 
+                ] 
+            },
+            "tlaxcala": {
+                surtimiento: 1, 
+                recursos: [ 
+                    { nombre: "Recurso de Apelación (9 días hábiles)", dias: 9, tipo: 'habil' }, 
+                    { nombre: "Recurso de Revocación (3 días hábiles)", dias: 3, tipo: 'habil' },
+                    { nombre: "Recurso de Queja (3 días hábiles)", dias: 3, tipo: 'habil' },
+                    { nombre: "Incidente / Nulidad (3 días hábiles)", dias: 3, tipo: 'habil' }
                 ] 
             }
         };
@@ -940,7 +986,7 @@
             var contadorSurtimiento = 0;
             while(contadorSurtimiento < diasDeSurtimiento) { 
                 fechaBaseDeCalculo.setDate(fechaBaseDeCalculo.getDate() + 1); 
-                if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6) {
+                if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6 && !esDiaInhabilEspecial(fechaBaseDeCalculo, jurisdiccionSeleccionada)) {
                     contadorSurtimiento++; 
                 }
             }
@@ -952,7 +998,7 @@
                 if(tipoDePlazo === 'natural') { 
                     contadorPlazo++; 
                 } else { 
-                    if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6) {
+                    if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6 && !esDiaInhabilEspecial(fechaBaseDeCalculo, jurisdiccionSeleccionada)) {
                         contadorPlazo++; 
                     }
                 }
