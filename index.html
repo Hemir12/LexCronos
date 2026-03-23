@@ -19,6 +19,7 @@
             --verde-exito: #E8F5E9; 
             --verde-texto: #2E7D32; 
             --azul-acento: #007AFF;
+            --rojo-alerta: #FF3B30;
         }
 
         .modo-oscuro {
@@ -32,6 +33,7 @@
             --boton-negro: #FFFFFF;
             --boton-texto: #000000;
             --azul-acento: #0A84FF;
+            --rojo-alerta: #FF453A;
         }
 
         body {
@@ -52,7 +54,7 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
             border: 1px solid var(--borde-suave);
             width: 100%;
-            max-width: 550px; /* Un poco más ancho para acomodar más pestañas */
+            max-width: 600px; 
             position: relative;
             transition: all 0.4s ease;
         }
@@ -95,7 +97,7 @@
             font-weight: 600;
         }
 
-        /* --- SISTEMA DE PESTAÑAS (AMPLIADO) --- */
+        /* --- SISTEMA DE PESTAÑAS --- */
         .tabs-menu {
             display: flex;
             justify-content: center;
@@ -104,7 +106,7 @@
             padding: 4px;
             border-radius: 12px;
             flex-wrap: wrap;
-            gap: 4px; /* Espacio entre botones al hacer wrap */
+            gap: 4px;
         }
 
         .tab-btn {
@@ -117,7 +119,7 @@
             padding: 10px 8px;
             border-radius: 10px;
             transition: all 0.3s ease;
-            flex: 1 1 calc(33% - 8px); /* Para que queden bien distribuidas */
+            flex: 1 1 calc(25% - 8px); 
             text-align: center;
         }
 
@@ -131,14 +133,20 @@
             display: none; 
             animation: fadeIn 0.4s ease-out; 
         }
-        
+
         .tab-content.active { 
             display: block; 
         }
-        
+
         @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(8px); } 
-            to { opacity: 1; transform: translateY(0); } 
+            from { 
+                opacity: 0; 
+                transform: translateY(8px); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
         }
 
         .nota-informativa {
@@ -167,7 +175,8 @@
         input[type="number"], 
         input[type="date"], 
         input[type="file"], 
-        select {
+        select, 
+        textarea {
             width: 100%;
             padding: 16px;
             margin-bottom: 25px;
@@ -177,11 +186,19 @@
             color: var(--texto-principal);
             box-sizing: border-box;
             font-size: 16px;
+            font-family: inherit;
             transition: all 0.3s ease;
             -webkit-appearance: none;
         }
 
-        input:focus, select:focus {
+        textarea { 
+            resize: vertical; 
+            min-height: 120px; 
+        }
+
+        input:focus, 
+        select:focus, 
+        textarea:focus {
             outline: none;
             border-color: var(--azul-acento);
             background-color: var(--fondo-tarjeta);
@@ -206,10 +223,33 @@
         .btn-principal:active { 
             transform: scale(0.96); 
         }
-        
+
         .btn-secundario { 
             background-color: var(--fondo-input); 
             color: var(--azul-acento); 
+        }
+
+        .btn-mitad { 
+            width: calc(50% - 6px); 
+            display: inline-block; 
+        }
+
+        .btn-limpiar {
+            background: transparent;
+            color: var(--texto-secundario);
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .btn-limpiar:hover {
+            color: var(--rojo-alerta);
         }
 
         .resultado-box {
@@ -229,49 +269,53 @@
             margin-top: 8px; 
         }
 
-        .hoja-rubro {
+        /* --- DOCUMENTOS GENERADOS (RICH TEXT) --- */
+        .hoja-documento {
             background-color: #FFFFFF;
             border: 1px solid #D1D1D1;
-            padding: 25px;
+            padding: 35px 25px;
             border-radius: 8px;
             color: #000000;
-            text-align: left;
+            text-align: justify;
             overflow-x: auto;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.6;
         }
 
         /* --- ESTILOS DEL DIRECTORIO --- */
-        .tarjeta-directorio {
-            background-color: var(--fondo-input);
-            border: 1px solid var(--borde-suave);
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 15px;
-            text-align: left;
-        }
-        
-        .tarjeta-directorio h3 {
-            margin: 0 0 5px 0;
-            font-size: 15px;
-            color: var(--texto-principal);
-        }
-        
-        .tarjeta-directorio p {
-            margin: 0 0 10px 0;
-            font-size: 13px;
-            color: var(--texto-secundario);
-            line-height: 1.4;
+        .tarjeta-directorio { 
+            background-color: var(--fondo-input); 
+            border: 1px solid var(--borde-suave); 
+            border-radius: 14px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            text-align: left; 
         }
 
-        .btn-mapa {
-            display: inline-block;
-            background-color: var(--azul-acento);
-            color: #FFFFFF;
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
+        .tarjeta-directorio h3 { 
+            margin: 0 0 5px 0; 
+            font-size: 15px; 
+            color: var(--texto-principal); 
+        }
+
+        .tarjeta-directorio p { 
+            margin: 0 0 10px 0; 
+            font-size: 13px; 
+            color: var(--texto-secundario); 
+            line-height: 1.4; 
+        }
+
+        .btn-mapa { 
+            display: inline-block; 
+            background-color: var(--azul-acento); 
+            color: #FFFFFF; 
+            text-decoration: none; 
+            padding: 8px 12px; 
+            border-radius: 8px; 
+            font-size: 12px; 
+            font-weight: bold; 
         }
 
         /* --- CRÉDITOS --- */
@@ -279,7 +323,7 @@
             text-align: center; 
             margin-top: 10px; 
         }
-        
+
         .foto-circulo { 
             width: 130px; 
             height: 130px; 
@@ -289,7 +333,7 @@
             margin-bottom: 15px; 
             box-shadow: 0 8px 16px rgba(0, 122, 255, 0.2); 
         }
-        
+
         .biografia { 
             font-size: 15px; 
             line-height: 1.6; 
@@ -311,23 +355,26 @@
             body * { 
                 visibility: hidden; 
             }
-            .hoja-rubro, .hoja-rubro * {
-                visibility: visible;
-            }
-            #resultado-intereses-box, #resultado-intereses-box * { 
+            .imprimible, .imprimible * { 
                 visibility: visible; 
             }
-            #resultado-intereses-box, .hoja-rubro { 
+            .imprimible { 
                 position: absolute; 
                 left: 0; 
                 top: 0; 
                 width: 100%; 
                 background-color: white !important; 
-                color: black !important;
-                border: none !important;
-                box-shadow: none !important;
+                color: black !important; 
+                border: none !important; 
+                box-shadow: none !important; 
+                padding: 0 !important; 
+                margin: 0 !important;
             }
-            .btn-principal, .btn-tema { 
+            #resultado-intereses-box { 
+                border: 2px solid black !important; 
+                padding: 20px !important; 
+            }
+            .btn-principal, .btn-tema, .tabs-menu, h1, .subtitulo, .btn-limpiar { 
                 display: none !important; 
             }
         }
@@ -339,37 +386,50 @@
         <button class="btn-tema" onclick="alternarModoOscuro()" id="iconoTema">🌙</button>
         
         <h1>LexCronos</h1>
-        <p class="subtitulo">Suite Legal MX </p>
+        <p class="subtitulo">Suite Legal MX</p>
         
         <nav class="tabs-menu">
             <button class="tab-btn active" onclick="mostrarTab('seccion-plazos', this)">Plazos</button>
             <button class="tab-btn" onclick="mostrarTab('seccion-rubros', this)">Rubros</button>
-            <button class="tab-btn" onclick="mostrarTab('seccion-umas', this)">UMAS</button>
-            <button class="tab-btn" onclick="mostrarTab('seccion-intereses', this)">Intereses</button>
+            <button class="tab-btn" onclick="mostrarTab('seccion-contratos', this)">Contratos</button>
             <button class="tab-btn" onclick="mostrarTab('seccion-pagares', this)">Pagarés</button>
+            <button class="tab-btn" onclick="mostrarTab('seccion-intereses', this)">Intereses</button>
+            <button class="tab-btn" onclick="mostrarTab('seccion-umas', this)">UMAS</button>
             <button class="tab-btn" onclick="mostrarTab('seccion-directorio', this)">Directorio</button>
             <button class="tab-btn" onclick="mostrarTab('seccion-creditos', this)">Créditos</button>
         </nav>
 
         <section id="seccion-plazos" class="tab-content active">
             <div class="nota-informativa">
-                <strong>Instrucciones:</strong> Calcula vencimientos omitiendo fines de semana y días festivos. Incluye términos extendidos de Amparo y del nuevo Código Nacional.
+                <strong>Instrucciones:</strong> Calcula vencimientos procesales. Incluye días naturales para plazos constitucionales penales y salto doble para la Ley de Amparo.
             </div>
 
-            <label for="jurisdiccion-select">Jurisdicción</label>
-            <select id="jurisdiccion-select" onchange="cargarOpcionesRecursos()">
-                <option value="federal">Federal / Amparo</option>
+            <label for="jurisdiccion-select">Jurisdicción / Materia</label>
+            <select id="jurisdiccion-select" class="guardar-local" onchange="cargarOpcionesRecursos()">
+                <option value="amparo">Federal - Juicio de Amparo</option>
+                <option value="federal">Federal Ordinaria (Civil / Mercantil)</option>
+                <option value="penal">Materia Penal (CNPP)</option>
                 <option value="cdmx">Ciudad de México (CDMX)</option>
                 <option value="edomex">Estado de México (Edomex)</option>
             </select>
 
             <label for="recurso-select">Recurso / Término Específico</label>
-            <select id="recurso-select"></select>
+            <select id="recurso-select" class="guardar-local"></select>
 
-            <label for="fecha-notificacion-input">Fecha de Notificación</label>
-            <input type="date" id="fecha-notificacion-input" lang="es-MX">
+            <div id="opciones-amparo" style="display: block;">
+                <label>Regla de Surtimiento (Art. 31 Ley de Amparo)</label>
+                <select id="regla-surtimiento-amparo" class="guardar-local">
+                    <option value="2">Fracc II: Por Lista / Personal (Surte al día hábil siguiente)</option>
+                    <option value="1">Fracc I: A Autoridades (Surte el mismo día)</option>
+                    <option value="1">Fracc III: Vía Electrónica (Surte al generar constancia)</option>
+                </select>
+            </div>
+
+            <label id="label-fecha-notificacion" for="fecha-notificacion-input">Fecha de Notificación / Publicación</label>
+            <input type="date" id="fecha-notificacion-input" class="guardar-local" lang="es-MX">
 
             <button class="btn-principal" onclick="ejecutarCalculoPlazo()">Calcular Vencimiento</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-plazos')">🧹 Limpiar Formulario</button>
 
             <div id="resultado-plazos" class="resultado-box">
                 El plazo legal vence el:
@@ -378,7 +438,91 @@
             
             <div class="aviso-legal-largo">
                 <strong>⚠️ Aviso de Responsabilidad (Precisión esperada: ~99%):</strong> 
-                Esta herramienta automatizada calcula los términos procesales basándose en las reglas vigentes de los Códigos de Procedimientos y los Acuerdos Generales de los respectivos Tribunales. Sin embargo, no contempla suspensiones de labores por causas de fuerza mayor (sismos, fallas informáticas, paros laborales o acuerdos extraordinarios imprevistos). Los resultados generados son estrictamente una guía de apoyo y <strong>no sustituyen bajo ninguna circunstancia el cómputo final oficial del abogado postulante</strong>. Se recomienda verificar siempre contra el expediente y las publicaciones en los boletines judiciales.
+                Esta herramienta automatizada calcula los términos procesales basándose en las reglas vigentes de los Códigos de Procedimientos, la Ley de Amparo y los Acuerdos Generales de los respectivos Tribunales. Sin embargo, no contempla suspensiones de labores por causas de fuerza mayor (sismos, fallas informáticas, paros laborales o acuerdos extraordinarios imprevistos). Los resultados generados son estrictamente una guía de apoyo y <strong>no sustituyen bajo ninguna circunstancia el cómputo final oficial del abogado postulante</strong>. Se recomienda verificar siempre contra el expediente y las publicaciones en los boletines judiciales.
+            </div>
+        </section>
+
+        <section id="seccion-contratos" class="tab-content">
+            <div class="nota-informativa">
+                <strong>Uso:</strong> Genera un Contrato de Prestación de Servicios Profesionales blindado, incluyendo cláusulas de confidencialidad y jurisdicción.
+            </div>
+
+            <label>Prestador del Servicio (Abogado/Empresa)</label>
+            <input type="text" id="input-contrato-prestador" class="guardar-local" placeholder="EJ. LIC. CARLOS HERNANDEZ / EMPRESA S.A.">
+
+            <label>Cliente (Persona Física o Moral)</label>
+            <input type="text" id="input-contrato-cliente" class="guardar-local" placeholder="EJ. JUAN PÉREZ">
+
+            <label>Descripción detallada del Servicio (Objeto)</label>
+            <textarea id="input-contrato-objeto" class="guardar-local" placeholder="EJ. Asesoría legal y representación en juicio sucesorio testamentario..."></textarea>
+
+            <label>Honorarios Totales ($)</label>
+            <input type="number" id="input-contrato-honorarios" class="guardar-local" placeholder="EJ. 25000">
+
+            <label>Lugar de Celebración</label>
+            <input type="text" id="input-contrato-lugar" class="guardar-local" placeholder="EJ. CIUDAD DE MÉXICO">
+
+            <label>Fecha del Contrato</label>
+            <input type="date" id="input-contrato-fecha" class="guardar-local" lang="es-MX">
+
+            <button class="btn-principal" onclick="generarDocumentoContrato()">Generar Contrato</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-contratos')">🧹 Limpiar Formulario</button>
+
+            <div id="resultado-contrato-box" style="display:none; margin-top:15px;">
+                <div id="texto-final-contrato" class="hoja-documento imprimible"></div>
+                <div style="display: flex; justify-content: space-between; margin-top:15px;">
+                    <button class="btn-principal btn-secundario btn-mitad" onclick="copiarAlPortapapeles('texto-final-contrato')">📋 Copiar Texto</button>
+                    <button class="btn-principal btn-secundario btn-mitad" onclick="imprimirElemento('texto-final-contrato')">🖨️ Descargar PDF</button>
+                </div>
+            </div>
+
+            <div class="aviso-legal-largo">
+                <strong>⚠️ Advertencia Legal y de Uso:</strong> El formato de contrato generado por esta plataforma constituye una plantilla base o "machote" redactado bajo las normas generales civiles. La validez probatoria plena y la protección jurídica exhaustiva del documento dependen de que las firmas sean recabadas adecuadamente. Se recomienda que todo acuerdo comercial de alto valor o complejidad técnica sea revisado por un abogado postulante antes de su suscripción.
+            </div>
+        </section>
+
+        <section id="seccion-pagares" class="tab-content">
+            <div class="nota-informativa">
+                <strong>Uso:</strong> Llena los datos. Si omites la fecha de vencimiento, será "a la vista". Si omites el lugar, será el "domicilio del suscriptor".
+            </div>
+
+            <label>Acreedor (Beneficiario que recibe el pago)</label>
+            <input type="text" id="input-pagare-acreedor" class="guardar-local" placeholder="EJ. JUAN PÉREZ">
+
+            <label>Deudor (Suscriptor que debe pagar)</label>
+            <input type="text" id="input-pagare-deudor" class="guardar-local" placeholder="EJ. MARÍA LÓPEZ">
+
+            <label>Cantidad del Préstamo ($)</label>
+            <input type="number" id="input-pagare-cantidad" class="guardar-local" placeholder="EJ. 50000">
+
+            <label>Lugar de Suscripción (Creación)</label>
+            <input type="text" id="input-pagare-lugar-creacion" class="guardar-local" placeholder="EJ. CIUDAD DE MÉXICO">
+            
+            <label>Lugar de Pago (Opcional)</label>
+            <input type="text" id="input-pagare-lugar-pago" class="guardar-local" placeholder="Si se omite, será el domicilio del deudor">
+
+            <label>Fecha de Suscripción (Creación)</label>
+            <input type="date" id="input-pagare-fecha-creacion" class="guardar-local" lang="es-MX">
+
+            <label>Fecha de Vencimiento (Opcional)</label>
+            <input type="date" id="input-pagare-fecha-vencimiento" class="guardar-local" lang="es-MX">
+
+            <label>Interés Moratorio Mensual (%)</label>
+            <input type="number" id="input-pagare-interes" class="guardar-local" placeholder="EJ. 5">
+
+            <button class="btn-principal" onclick="generarDocumentoPagare()">Generar Pagaré</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-pagares')">🧹 Limpiar Formulario</button>
+
+            <div id="resultado-pagare-box" style="display:none; margin-top:15px;">
+                <div id="texto-final-pagare" class="hoja-documento imprimible"></div>
+                <div style="display: flex; justify-content: space-between; margin-top:15px;">
+                    <button class="btn-principal btn-secundario btn-mitad" onclick="copiarAlPortapapeles('texto-final-pagare')">📋 Copiar Texto</button>
+                    <button class="btn-principal btn-secundario btn-mitad" onclick="imprimirElemento('texto-final-pagare')">🖨️ Descargar PDF</button>
+                </div>
+            </div>
+
+            <div class="aviso-legal-largo">
+                <strong>⚠️ Advertencia Legal de Títulos de Crédito:</strong> El documento generado cumple con los requisitos literales del Artículo 170 de la Ley General de Títulos y Operaciones de Crédito (LGTOC). Sin embargo, LexCronos no se hace responsable por alteraciones manuales posteriores, falta de firmas, incapacidad legal de los firmantes o por el establecimiento de tasas de interés que pudieren ser consideradas usurarias o desproporcionadas por una autoridad jurisdiccional en términos del Artículo 21.3 de la Convención Americana sobre Derechos Humanos.
             </div>
         </section>
 
@@ -449,14 +593,58 @@
             <label>Documento Principal (Título del Escrito)</label>
             <input type="text" id="input-documento" class="guardar-local" placeholder="EJ. CONTESTACIÓN DE DEMANDA">
 
-            <label>Logo Oficial (Opcional)</label>
-            <input type="file" id="input-logo" accept="image/*">
-
             <button class="btn-principal" onclick="generarTextoRubro()">Generar Rubro</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-rubros')">🧹 Limpiar Formulario</button>
 
             <div id="resultado-rubro-box" style="display:none; margin-top:15px;">
-                <div id="texto-final-rubro" class="hoja-rubro"></div>
-                <button class="btn-principal btn-secundario" style="margin-top:15px;" onclick="copiarAlPortapapeles('texto-final-rubro')">📋 Copiar Formato a Word</button>
+                <div id="texto-final-rubro" class="hoja-documento imprimible"></div>
+                <button class="btn-principal btn-secundario" style="margin-top:15px;" onclick="copiarAlPortapapeles('texto-final-rubro')">📋 Copiar Texto</button>
+            </div>
+        </section>
+
+        <section id="seccion-intereses" class="tab-content">
+            <div class="nota-informativa">
+                <strong>Nota:</strong> Cálculo exacto por días (Capital x Tasa Anual / 365). Genera un recibo PDF al finalizar.
+            </div>
+
+            <label>Capital Principal ($)</label>
+            <input type="number" id="input-capital" class="guardar-local" placeholder="Monto de la deuda">
+
+            <label>Fecha Inicial (Incumplimiento)</label>
+            <input type="date" id="input-fecha-inicio" class="guardar-local" lang="es-MX">
+
+            <label>Fecha Final (Corte de cuenta)</label>
+            <input type="date" id="input-fecha-fin" class="guardar-local" lang="es-MX">
+            
+            <label>Tasa de Interés</label>
+            <select id="select-tasa-interes" class="guardar-local" onchange="mostrarInputManual()">
+                <option value="0.09">9% Anual (Tasa Legal Civil)</option>
+                <option value="0.06">6% Anual (Tasa Mercantil)</option>
+                <option value="manual">Tasa Personalizada %</option>
+            </select>
+
+            <div id="contenedor-tasa-manual" style="display:none;">
+                <label>Porcentaje Manual (%)</label>
+                <input type="number" id="input-tasa-manual" class="guardar-local" placeholder="Ej. 5">
+                <select id="select-periodo-manual" class="guardar-local">
+                    <option value="anual">Anual</option>
+                    <option value="mensual">Mensual</option>
+                </select>
+            </div>
+
+            <button class="btn-principal" onclick="ejecutarCalculoIntereses()">Calcular Intereses</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-intereses')">🧹 Limpiar Formulario</button>
+
+            <div id="resultado-intereses-box" class="resultado-box imprimible">
+                <strong style="color: black;">RECIBO DE INTERESES MORATORIOS</strong><br><br>
+                Total Generado: <span id="monto-interes-final" class="resultado-texto-grande" style="color:var(--verde-texto);"></span>
+                <div id="detalle-calculo-interes" style="font-size:13px; margin-top:10px; color: black;"></div>
+            </div>
+            
+            <button id="btn-imprimir-intereses" class="btn-principal btn-secundario" style="display:none; margin-top:20px;" onclick="window.print()">🖨️ Descargar PDF</button>
+
+            <div class="aviso-legal-largo">
+                <strong>⚠️ Nota sobre Cálculos Financieros:</strong> Las tasas legales preestablecidas corresponden a los porcentajes indicados en el Código Civil Federal (9% anual) y Código de Comercio (6% anual). Los cálculos de mora procesal deben ser ratificados y validados mediante un dictamen o planilla de liquidación formal ante el juez de la causa.
             </div>
         </section>
 
@@ -466,10 +654,10 @@
             </div>
 
             <label>Cantidad de UMAS</label>
-            <input type="number" id="input-cantidad-uma" placeholder="Ej. 100">
+            <input type="number" id="input-cantidad-uma" class="guardar-local" placeholder="Ej. 100">
 
             <label>Año de aplicación</label>
-            <select id="select-año-uma">
+            <select id="select-año-uma" class="guardar-local">
                 <option value="2026">2026 ($117.31)</option>
                 <option value="2025">2025 ($113.14)</option>
                 <option value="2024">2024 ($108.57)</option>
@@ -480,87 +668,14 @@
             </select>
 
             <button class="btn-principal" onclick="calcularConversionUMA()">Convertir a Pesos</button>
+            <button class="btn-limpiar" onclick="limpiarFormulario('seccion-umas')">🧹 Limpiar Formulario</button>
 
             <div id="resultado-uma-box" class="resultado-box">
-                Equivalente total:
-                <span id="valor-pesos-final" class="resultado-texto-grande"></span>
-            </div>
-        </section>
-
-        <section id="seccion-intereses" class="tab-content">
-            <div class="nota-informativa">
-                <strong>Nota:</strong> Cálculo exacto por días (Capital x Tasa Anual / 365). Genera un recibo PDF al finalizar.
+                Equivalente total: <span id="valor-pesos-final" class="resultado-texto-grande"></span>
             </div>
 
-            <label>Capital Principal ($)</label>
-            <input type="number" id="input-capital" placeholder="Monto de la deuda">
-
-            <label>Fecha Inicial (Incumplimiento)</label>
-            <input type="date" id="input-fecha-inicio" lang="es-MX">
-
-            <label>Fecha Final (Corte de cuenta)</label>
-            <input type="date" id="input-fecha-fin" lang="es-MX">
-
-            <label>Tasa de Interés</label>
-            <select id="select-tasa-interes" onchange="mostrarInputManual()">
-                <option value="0.09">9% Anual (Tasa Legal Civil)</option>
-                <option value="0.06">6% Anual (Tasa Mercantil)</option>
-                <option value="1.08">9% Mensual (Interés Moratorio)</option>
-                <option value="manual">Tasa Personalizada %</option>
-            </select>
-
-            <div id="contenedor-tasa-manual" style="display:none;">
-                <label>Porcentaje Manual (%)</label>
-                <input type="number" id="input-tasa-manual" placeholder="Ej. 5">
-                <select id="select-periodo-manual">
-                    <option value="anual">Anual</option>
-                    <option value="mensual">Mensual</option>
-                </select>
-            </div>
-
-            <button class="btn-principal" onclick="ejecutarCalculoIntereses()">Calcular Intereses</button>
-
-            <div id="resultado-intereses-box" class="resultado-box">
-                <strong style="color: black;">RECIBO DE INTERESES MORATORIOS</strong><br><br>
-                Total Generado:
-                <span id="monto-interes-final" class="resultado-texto-grande" style="color:var(--verde-texto);"></span>
-                <div id="detalle-calculo-interes" style="font-size:13px; margin-top:10px; color: black;"></div>
-                
-                <button class="btn-principal btn-secundario" style="margin-top:20px;" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
-            </div>
-        </section>
-
-        <section id="seccion-pagares" class="tab-content">
-            <div class="nota-informativa">
-                <strong>Uso:</strong> Llena los datos para generar el documento legal del Pagaré listo para imprimir y firmar.
-            </div>
-
-            <label>Acreedor (Quien presta el dinero)</label>
-            <input type="text" id="input-pagare-acreedor" class="guardar-local" placeholder="EJ. JUAN PÉREZ">
-
-            <label>Deudor (Quien debe pagar)</label>
-            <input type="text" id="input-pagare-deudor" class="guardar-local" placeholder="EJ. MARÍA LÓPEZ">
-
-            <label>Cantidad del Préstamo ($)</label>
-            <input type="number" id="input-pagare-cantidad" class="guardar-local" placeholder="EJ. 50000">
-
-            <label>Lugar de Suscripción (Ciudad, Estado)</label>
-            <input type="text" id="input-pagare-lugar" class="guardar-local" placeholder="EJ. CIUDAD DE MÉXICO">
-
-            <label>Fecha de Suscripción (Creación)</label>
-            <input type="date" id="input-pagare-fecha-creacion" class="guardar-local" lang="es-MX">
-
-            <label>Fecha de Vencimiento (Pago)</label>
-            <input type="date" id="input-pagare-fecha-vencimiento" class="guardar-local" lang="es-MX">
-
-            <label>Interés Moratorio Mensual (%)</label>
-            <input type="number" id="input-pagare-interes" class="guardar-local" placeholder="EJ. 5">
-
-            <button class="btn-principal" onclick="generarDocumentoPagare()">Generar Pagaré</button>
-
-            <div id="resultado-pagare-box" style="display:none; margin-top:15px;">
-                <div id="texto-final-pagare" class="hoja-rubro"></div>
-                <button class="btn-principal btn-secundario" style="margin-top:15px;" onclick="copiarAlPortapapeles('texto-final-pagare')">📋 Copiar a Word</button>
+            <div class="aviso-legal-largo">
+                <strong>⚠️ Nota:</strong> Los valores expresados corresponden a las Unidades de Medida y Actualización (UMA) de carácter diario publicadas oficialmente en el Diario Oficial de la Federación.
             </div>
         </section>
 
@@ -570,54 +685,58 @@
             </div>
 
             <h3 style="color: var(--azul-acento); margin-top: 0;">📍 Ciudad de México (CDMX)</h3>
-            
             <div class="tarjeta-directorio">
                 <h3>Ciudad Judicial (Juzgados Civiles y TSJ)</h3>
                 <p>Niños Héroes 132, Col. Doctores, Cuauhtémoc, 06720 CDMX.</p>
-                <a href="https://maps.google.com/?q=Niños+Héroes+132,+Doctores,+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados Familiares (Plaza Juárez)</h3>
                 <p>Plaza Juárez 8, Centro Histórico, Cuauhtémoc, 06010 CDMX.</p>
-                <a href="https://maps.google.com/?q=Plaza+Juárez+8,+Centro,+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Salas Penales y Civiles TSJCDMX</h3>
                 <p>Niños Héroes 119, Col. Doctores, Cuauhtémoc, 06720 CDMX.</p>
-                <a href="https://maps.google.com/?q=Niños+Héroes+119,+Doctores,+CDMX" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <h3 style="color: var(--azul-acento); margin-top: 30px;">📍 Estado de México (Edomex)</h3>
-
             <div class="tarjeta-directorio">
                 <h3>Palacio de Justicia de Toluca (TSJEM)</h3>
                 <p>Nicolás Bravo Nte. 201, Centro, 50000 Toluca de Lerdo, Méx.</p>
-                <a href="https://maps.google.com/?q=Palacio+de+Justicia+Toluca+TSJEM" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados de Tlalnepantla</h3>
                 <p>Av. del Trabajo s/n, San Pedro Barrientos, 54010 Tlalnepantla, Méx.</p>
-                <a href="https://maps.google.com/?q=Juzgados+Tlalnepantla+Barrientos" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
 
             <div class="tarjeta-directorio">
                 <h3>Juzgados de Ecatepec</h3>
                 <p>C. Adolfo López Mateos s/n, La Mora, 55030 Ecatepec, Méx.</p>
-                <a href="https://maps.google.com/?q=Juzgados+Ecatepec+La+Mora" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+                <a href="http://googleusercontent.com/maps.google.com/9" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
         </section>
 
         <section id="seccion-creditos" class="tab-content">
             <div class="perfil-wrapper">
                 <img src="https://drive.google.com/thumbnail?id=1wg0FqH9RhqsOgEZFzEEawTjdhF-BR92s&sz=w500" alt="Emiliano Hernandez Cordero" class="foto-circulo">
-                
                 <div class="biografia">
-                    <strong>Desarrollador:</strong> Emiliano Hernandez Cordero<br>
+                    <strong>Desarrollo y Arquitectura:</strong><br> 
+                    Emiliano Hernandez Cordero<br>
                     <em>John Jay College of Criminal Justice</em><br><br>
-                    <strong>Idea Original:</strong> Lic. Carlos Hernandez Hernandez<br><br>
+                    
+                    <strong>Asistencia Tecnológica:</strong><br> 
+                    Gemini AI (Google)<br><br>
+                    
+                    <strong>Idea Original:</strong><br> 
+                    Lic. Carlos Hernandez Hernandez<br><br>
+                    
                     <p style="font-size:12px; font-style:italic; padding: 0 10px; margin-top:15px; border-left: 2px solid var(--azul-acento); color: var(--texto-secundario);">
                         "Desarrollé LexCronos para optimizar el trabajo judicial mediante tecnología precisa, asegurando que el tiempo sea siempre un aliado de la justicia."
                     </p>
@@ -628,388 +747,517 @@
     </div>
 
     <script>
-        // 1. CAMBIO DE TEMA
-        function alternarModoOscuro() {
-            var cuerpo = document.body;
+        // --- 1. MODO OFFLINE (PWA SERVICE WORKER INCRUSTADO) ---
+        if ('serviceWorker' in navigator) {
+            const codigoServiceWorker = `
+                const CACHE_NAME = 'lexcronos-v1';
+                self.addEventListener('install', event => { 
+                    self.skipWaiting(); 
+                });
+                self.addEventListener('fetch', event => { 
+                    event.respondWith(
+                        caches.match(event.request).then(response => {
+                            return response || fetch(event.request);
+                        })
+                    ); 
+                });
+            `;
+            const blobSW = new Blob([codigoServiceWorker], {type: 'application/javascript'});
+            navigator.serviceWorker.register(URL.createObjectURL(blobSW)).catch(error => {
+                console.log('El modo Offline no está disponible en este momento.', error);
+            });
+        }
+
+        // --- 2. FUNCIONES DE INTERFAZ Y LIMPIEZA ---
+        function alternarModoOscuro() { 
+            document.body.classList.toggle("modo-oscuro"); 
             var icono = document.getElementById("iconoTema");
-            cuerpo.classList.toggle("modo-oscuro");
-            
-            if (cuerpo.classList.contains("modo-oscuro")) {
+            if (document.body.classList.contains("modo-oscuro")) {
                 icono.innerHTML = "☀️";
             } else {
                 icono.innerHTML = "🌙";
             }
         }
 
-        // 2. NAVEGACIÓN ENTRE PESTAÑAS
-        function mostrarTab(idSeccion, botonClicado) {
-            var secciones = document.getElementsByClassName("tab-content");
-            for (var i = 0; i < secciones.length; i++) {
-                secciones[i].classList.remove("active");
-            }
-            var botones = document.getElementsByClassName("tab-btn");
-            for (var i = 0; i < botones.length; i++) {
-                botones[i].classList.remove("active");
-            }
-            document.getElementById(idSeccion).classList.add("active");
-            botonClicado.classList.add("active");
+        function mostrarTab(idSeccion, botonClicado) { 
+            var secciones = document.querySelectorAll('.tab-content');
+            secciones.forEach(function(seccion) {
+                seccion.classList.remove('active');
+            });
+
+            var botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(function(boton) {
+                boton.classList.remove('active');
+            });
+
+            document.getElementById(idSeccion).classList.add('active'); 
+            botonClicado.classList.add('active'); 
         }
 
-        // 3. LÓGICA DE AUTOGUARDADO (LOCALSTORAGE)
-        function guardarDatosLocal() {
-            var elementos = document.querySelectorAll('.guardar-local');
-            elementos.forEach(function(elemento) {
+        // Función nueva para borrar campos de una sección específica
+        function limpiarFormulario(idSeccion) {
+            var confirmarBorrado = confirm("¿Estás seguro de que deseas borrar todos los datos ingresados en esta pestaña?");
+            if (confirmarBorrado) {
+                var seccion = document.getElementById(idSeccion);
+                var elementosInput = seccion.querySelectorAll('.guardar-local, input[type="text"], input[type="number"], input[type="date"], textarea');
+                
+                elementosInput.forEach(function(elemento) {
+                    if (elemento.tagName === 'SELECT') {
+                        elemento.selectedIndex = 0; // Regresa al primer valor
+                    } else {
+                        elemento.value = ''; // Borra el texto/número
+                    }
+                    localStorage.removeItem(elemento.id); // Borra de la memoria
+                });
+
+                var cajasDeResultado = seccion.querySelectorAll('.resultado-box, #resultado-rubro-box, #resultado-pagare-box, #resultado-contrato-box');
+                cajasDeResultado.forEach(function(caja) {
+                    caja.style.display = 'none'; // Oculta el cuadro de éxito
+                });
+
+                var botonImprimirEspecial = seccion.querySelector('#btn-imprimir-intereses');
+                if (botonImprimirEspecial) {
+                    botonImprimirEspecial.style.display = 'none';
+                }
+
+                // Dispara los eventos onchange para ocultar contenedores dinámicos si es necesario
+                if (idSeccion === 'seccion-rubros') verificarDistritoEdomex();
+                if (idSeccion === 'seccion-intereses') mostrarInputManual();
+            }
+        }
+
+        // --- 3. LÓGICA DE AUTOGUARDADO LOCAL ---
+        function guardarDatosLocal() { 
+            var elementosAGuardar = document.querySelectorAll('.guardar-local');
+            elementosAGuardar.forEach(function(elemento) {
                 localStorage.setItem(elemento.id, elemento.value);
             });
         }
 
-        function cargarDatosLocal() {
-            var elementos = document.querySelectorAll('.guardar-local');
-            elementos.forEach(function(elemento) {
-                if (localStorage.getItem(elemento.id)) {
+        function cargarDatosLocal() { 
+            var elementosAGuardar = document.querySelectorAll('.guardar-local');
+            elementosAGuardar.forEach(function(elemento) {
+                if(localStorage.getItem(elemento.id)) {
                     elemento.value = localStorage.getItem(elemento.id);
                 }
             });
-            // Verificar si hay que mostrar el distrito después de cargar
-            verificarDistritoEdomex();
+            verificarDistritoEdomex(); 
+            mostrarInputManual(); 
+            cargarOpcionesRecursos(); 
         }
-
-        // Escuchar cada vez que el usuario escribe para guardar
+        
+        // Se ejecuta cada vez que el usuario escribe algo
         document.addEventListener('input', guardarDatosLocal);
 
-        // 4. LÓGICA DE INTERESES Y PDF
-        function mostrarInputManual() {
-            var seleccion = document.getElementById("select-tasa-interes").value;
-            var divManual = document.getElementById("contenedor-tasa-manual");
-            if (seleccion === "manual") {
-                divManual.style.display = "block";
-            } else {
-                divManual.style.display = "none";
-            }
-        }
-
-        function ejecutarCalculoIntereses() {
-            var capital = parseFloat(document.getElementById("input-capital").value);
-            var fechaInicio = new Date(document.getElementById("input-fecha-inicio").value + "T00:00:00");
-            var fechaFin = new Date(document.getElementById("input-fecha-fin").value + "T00:00:00");
-            
-            if (isNaN(capital) || isNaN(fechaInicio.getTime()) || isNaN(fechaFin.getTime())) {
-                alert("Por favor, llena todos los campos de intereses.");
-                return;
-            }
-
-            var diferenciaTiempo = fechaFin - fechaInicio;
-            var diasTranscurridos = Math.floor(diferenciaTiempo / (1000 * 60 * 60 * 24));
-
-            if (diasTranscurridos < 0) {
-                alert("La fecha final no puede ser anterior a la inicial.");
-                return;
-            }
-
-            var tasaAnualDecimal = 0;
-            var seleccionTasa = document.getElementById("select-tasa-interes").value;
-
-            if (seleccionTasa === "manual") {
-                var valorManual = parseFloat(document.getElementById("input-tasa-manual").value) / 100;
-                var periodo = document.getElementById("select-periodo-manual").value;
-                tasaAnualDecimal = (periodo === "mensual") ? valorManual * 12 : valorManual;
-            } else {
-                tasaAnualDecimal = parseFloat(seleccionTasa);
-            }
-
-            var interesCalculado = capital * (tasaAnualDecimal / 365) * diasTranscurridos;
-
-            var formateador = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-            
-            document.getElementById("monto-interes-final").innerText = formateador.format(interesCalculado);
-            
-            // Detalle para el PDF
-            var detalleHTML = `
-                Capital original: ${formateador.format(capital)}<br>
-                Días de mora transcurridos: ${diasTranscurridos}<br>
-                Tasa Anual Aplicada: ${(tasaAnualDecimal * 100).toFixed(2)}%
-            `;
-            
-            document.getElementById("detalle-calculo-interes").innerHTML = detalleHTML;
-            document.getElementById("resultado-intereses-box").style.display = "block";
-        }
-
-        // 5. CONVERSIÓN DE UMAS
-        const tablaUmasOficial = {
-            "2026": 117.31,
-            "2025": 113.14,
-            "2024": 108.57,
-            "2023": 103.74,
-            "2022": 96.22,
-            "2021": 89.62,
-            "2020": 86.88
-        };
-
-        function calcularConversionUMA() {
-            var cantidadUmas = parseFloat(document.getElementById("input-cantidad-uma").value);
-            var añoSeleccionado = document.getElementById("select-año-uma").value;
-
-            if (isNaN(cantidadUmas) || cantidadUmas <= 0) {
-                alert("Ingresa una cantidad válida de UMAS.");
-                return;
-            }
-
-            var valorAnio = tablaUmasOficial[añoSeleccionado];
-            var resultadoPesos = cantidadUmas * valorAnio;
-
-            var formateador = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-            document.getElementById("valor-pesos-final").innerText = formateador.format(resultadoPesos);
-            document.getElementById("resultado-uma-box").style.display = "block";
-        }
-
-        // 6. GENERADOR DE RUBROS
-        function verificarDistritoEdomex() {
-            var autoridad = document.getElementById("select-autoridad").value;
-            var divDistrito = document.getElementById("contenedor-distrito");
-            
-            if (autoridad.includes("[_____]")) {
-                divDistrito.style.display = "block";
-            } else {
-                divDistrito.style.display = "none";
-            }
-        }
-
-        function generarTextoRubro() {
-            var autoridadOriginal = document.getElementById("select-autoridad").value;
-            var autoridadFinal = autoridadOriginal;
-            
-            if (autoridadOriginal.includes("[_____]")) {
-                var distrito = document.getElementById("input-distrito").value.toUpperCase();
-                if (!distrito) {
-                    distrito = "________";
-                }
-                autoridadFinal = autoridadOriginal.replace("[_____]", distrito);
-            }
-
-            var actor = document.getElementById("input-actor").value.toUpperCase();
-            var demandado = document.getElementById("input-demandado").value.toUpperCase();
-            var juicio = document.getElementById("input-juicio").value.toUpperCase();
-            var expediente = document.getElementById("input-expediente").value.toUpperCase();
-            var documento = document.getElementById("input-documento").value.toUpperCase();
-
-            if (!actor || !demandado || !juicio || !documento) {
-                alert("Por favor, llena los campos principales para generar el rubro.");
-                return;
-            }
-
-            var inputLogo = document.getElementById("input-logo");
-            
-            if (inputLogo.files && inputLogo.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    construirHTMLRubro(e.target.result, actor, demandado, juicio, expediente, documento, autoridadFinal);
-                }
-                reader.readAsDataURL(inputLogo.files[0]);
-            } else {
-                construirHTMLRubro(null, actor, demandado, juicio, expediente, documento, autoridadFinal);
-            }
-        }
-
-        function construirHTMLRubro(srcLogo, actor, dem, jui, exp, doc, autoridad) {
-            var html = `<div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: black; background: white;">`;
-            
-            html += `<table width="100%" style="border-collapse: collapse; border: none;"><tr>`;
-            
-            if (srcLogo) {
-                html += `<td width="35%" valign="top" style="border: none;">
-                            <img src="${srcLogo}" style="max-width: 120px; max-height: 120px;">
-                         </td>`;
-                html += `<td width="65%" valign="top" align="right" style="border: none;">`;
-            } else {
-                html += `<td width="100%" valign="top" align="right" style="border: none;">`;
-            }
-
-            html += `<b>${actor}</b><br>
-                     <b>VS</b><br>
-                     <b>${dem}</b><br>
-                     <b>JUICIO:</b> ${jui}<br>
-                     <b>EXPEDIENTE:</b> ${exp}<br>
-                     <b>ASUNTO:</b> ${doc}`;
-            html += `</td></tr></table>`;
-
-            html += `<br><br>
-                     <p style="text-align: left; margin:0;">
-                         <b>${autoridad}</b><br>
-                         <b>P R E S E N T E.</b>
-                     </p>
-                     </div>`;
-
-            document.getElementById("texto-final-rubro").innerHTML = html;
-            document.getElementById("resultado-rubro-box").style.display = "block";
-        }
-
-        // 7. GENERADOR DE PAGARÉS
-        function generarDocumentoPagare() {
-            var acreedor = document.getElementById("input-pagare-acreedor").value.toUpperCase();
-            var deudor = document.getElementById("input-pagare-deudor").value.toUpperCase();
-            var cantidad = parseFloat(document.getElementById("input-pagare-cantidad").value);
-            var lugar = document.getElementById("input-pagare-lugar").value.toUpperCase();
-            var fechaCreacionStr = document.getElementById("input-pagare-fecha-creacion").value;
-            var fechaVencimientoStr = document.getElementById("input-pagare-fecha-vencimiento").value;
-            var interes = document.getElementById("input-pagare-interes").value;
-
-            if (!acreedor || !deudor || isNaN(cantidad) || !lugar || !fechaCreacionStr || !fechaVencimientoStr || !interes) {
-                alert("Por favor, llena todos los campos para generar el Pagaré.");
-                return;
-            }
-
-            var opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
-            var fechaCreacion = new Date(fechaCreacionStr + "T00:00:00").toLocaleDateString('es-MX', opcionesFecha);
-            var fechaVencimiento = new Date(fechaVencimientoStr + "T00:00:00").toLocaleDateString('es-MX', opcionesFecha);
-            
-            var formateadorMoneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-            var cantidadFormateada = formateadorMoneda.format(cantidad);
-
-            var htmlPagare = `
-                <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.6; color: black; background: white; text-align: justify;">
-                    <h2 style="text-align: center; text-decoration: underline; margin-bottom: 20px;">P A G A R É</h2>
-                    <p style="text-align: right; margin-bottom: 30px;"><b>BUENO POR: ${cantidadFormateada} M.N.</b></p>
-                    <p>
-                        En la ciudad de <b>${lugar}</b>, con fecha <b>${fechaCreacion}</b>.
-                    </p>
-                    <p>
-                        Por este PAGARÉ me obligo incondicionalmente a pagar a la orden de <b>${acreedor}</b>, en este lugar o en cualquier otro que se me requiera el pago, el día <b>${fechaVencimiento}</b>, la cantidad de <b>${cantidadFormateada} M.N.</b>, valor recibido a mi entera satisfacción.
-                    </p>
-                    <p>
-                        Este pagaré es mercantil y está regido por la Ley General de Títulos y Operaciones de Crédito en su artículo 173 parte final y artículos correlativos por no ser pagaré domiciliado. 
-                    </p>
-                    <p>
-                        De no verificarse el pago de la cantidad que este pagaré expresa el día de su vencimiento, causará intereses moratorios a razón del <b>${interes}% mensual</b> hasta su total liquidación.
-                    </p>
-                    <br><br><br>
-                    <table width="100%" style="border:none;">
-                        <tr>
-                            <td width="50%" align="center" style="border:none;">
-                                ___________________________________________<br>
-                                <b>FIRMA DEL SUSCRIPTOR (DEUDOR)</b><br>
-                                ${deudor}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            `;
-
-            document.getElementById("texto-final-pagare").innerHTML = htmlPagare;
-            document.getElementById("resultado-pagare-box").style.display = "block";
-        }
-
-        // Función genérica para copiar a Word
-        function copiarAlPortapapeles(idContenedor) {
-            var contenedor = document.getElementById(idContenedor);
-            var rango = document.createRange();
-            rango.selectNode(contenedor);
-            window.getSelection().removeAllRanges();
-            window.getSelection().addRange(rango);
-            try {
-                document.execCommand("copy");
-                alert("¡Formato copiado!\nYa puedes pegarlo (Ctrl+V) en tu documento de Word.");
-            } catch (err) {
-                alert("Error al copiar. Por favor selecciona el texto manualmente.");
-            }
-            window.getSelection().removeAllRanges();
-        }
-
-        // 8. CÁLCULO DE PLAZOS (BASE DE DATOS COMPLETA E INTACTA)
+        // --- 4. LÓGICA DE PLAZOS (CON CNPP Y AMPARO SEPARADOS) ---
         const baseDatosPlazosOficial = {
+            "amparo": {
+                surtimiento: 0, // Se controla mediante el menú desplegable del Art. 31
+                recursos: [
+                    { nombre: "Amparo Directo / Indirecto (15 días hábiles)", dias: 15, tipo: 'habil' },
+                    { nombre: "Recurso de Revisión (10 días hábiles)", dias: 10, tipo: 'habil' },
+                    { nombre: "Recurso de Queja (5 días hábiles)", dias: 5, tipo: 'habil' },
+                    { nombre: "Recurso de Reclamación (3 días hábiles)", dias: 3, tipo: 'habil' }
+                ]
+            },
             "federal": {
-                surtimiento: 1,
+                surtimiento: 1, // CFPC: Surte efectos al día siguiente
                 recursos: [
-                    { nombre: "Amparo Directo / Indirecto (15 días)", dias: 15 },
-                    { nombre: "Amparo c/ Sentencia Penal Condenatoria (8 años)", dias: 2920 },
-                    { nombre: "Amparo c/ Actos Propietarios / Agrarios (7 años)", dias: 2555 },
-                    { nombre: "Amparo c/ Normas Autoaplicativas (30 días)", dias: 30 },
-                    { nombre: "Recurso de Queja (5 días)", dias: 5 },
-                    { nombre: "Recurso de Revisión (10 días)", dias: 10 },
-                    { nombre: "Recurso de Reclamación (3 días)", dias: 3 }
+                    { nombre: "Apelación Autos / Interlocutorias (3 días hábiles)", dias: 3, tipo: 'habil' },
+                    { nombre: "Apelación Sentencia Definitiva (9 días hábiles)", dias: 9, tipo: 'habil' },
+                    { nombre: "Revocación / Reposición (3 días hábiles)", dias: 3, tipo: 'habil' }
                 ]
             },
-            "cdmx": {
-                surtimiento: 1,
+            "penal": {
+                surtimiento: 1, // CNPP Art. 82: Surten efectos al día siguiente
                 recursos: [
-                    { nombre: "Apelación Sentencia Definitiva (9 días)", dias: 9 },
-                    { nombre: "Apelación Auto / Interlocutoria (5 días)", dias: 5 },
-                    { nombre: "Recurso de Reposición (3 días)", dias: 3 },
-                    { nombre: "Recurso de Queja (3 días)", dias: 3 },
-                    { nombre: "Recurso de Reclamación (5 días)", dias: 5 },
-                    { nombre: "Recurso de Inconformidad (5 días)", dias: 5 },
-                    { nombre: "Contestación Juicio Ordinario (15 días)", dias: 15 },
-                    { nombre: "Contestación Juicio Oral / Familiar (9 días)", dias: 9 },
-                    { nombre: "Desahogo de Prevención (3 días)", dias: 3 }
+                    { nombre: "Plazo Constitucional / Vinculación (72 horas / 3 días)", dias: 3, tipo: 'natural' },
+                    { nombre: "Duplicidad de Plazo Constitucional (144 horas / 6 días)", dias: 6, tipo: 'natural' },
+                    { nombre: "Recurso de Revocación (2 días hábiles)", dias: 2, tipo: 'habil' },
+                    { nombre: "Apelación de Autos (3 días hábiles)", dias: 3, tipo: 'habil' },
+                    { nombre: "Apelación Resoluciones Definitivas (5 días hábiles)", dias: 5, tipo: 'habil' },
+                    { nombre: "Contestación de la Acusación (10 días hábiles)", dias: 10, tipo: 'habil' }
                 ]
             },
-            "edomex": {
-                surtimiento: 0,
-                recursos: [
-                    { nombre: "Apelación Sentencia Definitiva (10 días)", dias: 10 },
-                    { nombre: "Apelación Auto / Interlocutoria (5 días)", dias: 5 },
-                    { nombre: "Recurso de Reposición (3 días)", dias: 3 },
-                    { nombre: "Recurso de Queja (3 días)", dias: 3 },
-                    { nombre: "Recurso de Reclamación (5 días)", dias: 5 },
-                    { nombre: "Recurso de Inconformidad (5 días)", dias: 5 },
-                    { nombre: "Contestación Juicio Ordinario (9 días)", dias: 9 },
-                    { nombre: "Contestación Juicio Oral / Familiar (5 días)", dias: 5 },
-                    { nombre: "Desahogo de Prevención (3 días)", dias: 3 }
-                ]
+            "cdmx": { 
+                surtimiento: 1, 
+                recursos: [ 
+                    { nombre: "Apelación Sentencia Definitiva (9 días)", dias: 9, tipo: 'habil' }, 
+                    { nombre: "Contestación Juicio Ordinario (15 días)", dias: 15, tipo: 'habil' } 
+                ] 
+            },
+            "edomex": { 
+                surtimiento: 0, 
+                recursos: [ 
+                    { nombre: "Apelación Sentencia Definitiva (10 días)", dias: 10, tipo: 'habil' }, 
+                    { nombre: "Contestación Juicio Ordinario (9 días)", dias: 9, tipo: 'habil' } 
+                ] 
             }
         };
 
         function cargarOpcionesRecursos() {
-            var jurisdiccion = document.getElementById("jurisdiccion-select").value;
-            var selectorRecursos = document.getElementById("recurso-select");
+            var jurisdiccionSeleccionada = document.getElementById("jurisdiccion-select").value;
+            var selectorRecursos = document.getElementById("recurso-select"); 
             selectorRecursos.innerHTML = "";
             
-            var lista = baseDatosPlazosOficial[jurisdiccion].recursos;
-            lista.forEach(function(item) {
-                var opcion = document.createElement("option");
-                opcion.value = item.dias;
-                opcion.text = item.nombre;
-                selectorRecursos.add(opcion);
+            // Mostrar menú exclusivo para el juicio de amparo
+            var contenedorAmparo = document.getElementById("opciones-amparo");
+            if (jurisdiccionSeleccionada === "amparo") {
+                contenedorAmparo.style.display = "block";
+            } else {
+                contenedorAmparo.style.display = "none";
+            }
+            
+            var listaDeRecursos = baseDatosPlazosOficial[jurisdiccionSeleccionada].recursos;
+            listaDeRecursos.forEach(function(item) {
+                var opcionNueva = document.createElement("option"); 
+                opcionNueva.value = item.dias; 
+                opcionNueva.dataset.tipo = item.tipo; // Guarda si es hábil o natural
+                opcionNueva.text = item.nombre; 
+                selectorRecursos.add(opcionNueva);
             });
         }
 
         function ejecutarCalculoPlazo() {
-            var fechaNotif = document.getElementById("fecha-notificacion-input").value;
-            if (!fechaNotif) {
-                alert("Selecciona la fecha de notificación.");
+            var fechaNotificacionIngresada = document.getElementById("fecha-notificacion-input").value;
+            if (!fechaNotificacionIngresada) {
+                alert("Por favor, selecciona la fecha inicial de notificación.");
                 return;
             }
 
-            var fechaBase = new Date(fechaNotif + "T00:00:00");
-            var juris = document.getElementById("jurisdiccion-select").value;
-            var diasPlazo = parseInt(document.getElementById("recurso-select").value);
-            var diasSurtimiento = baseDatosPlazosOficial[juris].surtimiento;
-
-            var contadorSurtimiento = 0;
-            while (contadorSurtimiento < diasSurtimiento) {
-                fechaBase.setDate(fechaBase.getDate() + 1);
-                if (fechaBase.getDay() !== 0 && fechaBase.getDay() !== 6) {
-                    contadorSurtimiento++;
-                }
-            }
-
-            var contadorPlazo = 0;
-            while (contadorPlazo < diasPlazo) {
-                fechaBase.setDate(fechaBase.getDate() + 1);
-                if (fechaBase.getDay() !== 0 && fechaBase.getDay() !== 6) {
-                    contadorPlazo++;
-                }
-            }
-
-            var opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-            var resultadoFinal = fechaBase.toLocaleDateString('es-MX', opcionesFecha);
+            var fechaBaseDeCalculo = new Date(fechaNotificacionIngresada + "T00:00:00");
+            var jurisdiccionSeleccionada = document.getElementById("jurisdiccion-select").value;
+            var selectorRecursos = document.getElementById("recurso-select");
+            var diasDelPlazo = parseInt(selectorRecursos.value);
+            var tipoDePlazo = selectorRecursos.options[selectorRecursos.selectedIndex].dataset.tipo;
             
-            document.getElementById("fecha-vencimiento-final").innerText = resultadoFinal;
+            var diasDeSurtimiento = baseDatosPlazosOficial[jurisdiccionSeleccionada].surtimiento;
+            if (jurisdiccionSeleccionada === "amparo") {
+                diasDeSurtimiento = parseInt(document.getElementById("regla-surtimiento-amparo").value);
+            }
+
+            // Ciclo para calcular el Surtimiento (Siempre cuenta en días hábiles)
+            var contadorSurtimiento = 0;
+            while(contadorSurtimiento < diasDeSurtimiento) { 
+                fechaBaseDeCalculo.setDate(fechaBaseDeCalculo.getDate() + 1); 
+                if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6) {
+                    contadorSurtimiento++; 
+                }
+            }
+
+            // Ciclo para calcular el Plazo (Puede ser días Hábiles o Naturales según la ley)
+            var contadorPlazo = 0;
+            while(contadorPlazo < diasDelPlazo) {
+                fechaBaseDeCalculo.setDate(fechaBaseDeCalculo.getDate() + 1);
+                if(tipoDePlazo === 'natural') { 
+                    contadorPlazo++; 
+                } else { 
+                    if(fechaBaseDeCalculo.getDay() !== 0 && fechaBaseDeCalculo.getDay() !== 6) {
+                        contadorPlazo++; 
+                    }
+                }
+            }
+
+            var opcionesDeFormatoFecha = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+            document.getElementById("fecha-vencimiento-final").innerText = fechaBaseDeCalculo.toLocaleDateString('es-MX', opcionesDeFormatoFecha);
             document.getElementById("resultado-plazos").style.display = "block";
         }
 
-        // Inicialización al abrir la página
+        // --- 5. GENERADOR DE CONTRATOS DE SERVICIOS LEGALES ---
+        function generarDocumentoContrato() {
+            var nombrePrestador = document.getElementById("input-contrato-prestador").value.toUpperCase();
+            var nombreCliente = document.getElementById("input-contrato-cliente").value.toUpperCase();
+            var descripcionObjeto = document.getElementById("input-contrato-objeto").value;
+            var cantidadHonorarios = parseFloat(document.getElementById("input-contrato-honorarios").value);
+            var lugarDelContrato = document.getElementById("input-contrato-lugar").value.toUpperCase();
+            var fechaDelContrato = document.getElementById("input-contrato-fecha").value;
+
+            if(!nombrePrestador || !nombreCliente || !descripcionObjeto || isNaN(cantidadHonorarios) || !fechaDelContrato) {
+                alert("Por favor, llena los campos principales para poder estructurar el contrato.");
+                return;
+            }
+
+            var formateadorMoneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+            var honorariosFormateados = formateadorMoneda.format(cantidadHonorarios);
+            
+            var opcionesDeFormatoFecha = { day:'numeric', month:'long', year:'numeric'};
+            var fechaFormateada = new Date(fechaDelContrato + "T00:00:00").toLocaleDateString('es-MX', opcionesDeFormatoFecha);
+
+            var estructuraHtmlContrato = `
+                <h3 style="text-align:center; text-decoration:underline;">CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES</h3>
+                <p>Que celebran por una parte <b>${nombrePrestador}</b>, a quien en lo sucesivo se le denominará "EL PRESTADOR", y por la otra parte <b>${nombreCliente}</b>, a quien se le denominará "EL CLIENTE", al tenor de las siguientes cláusulas:</p>
+                
+                <p><b>PRIMERA. OBJETO:</b> EL PRESTADOR se obliga a prestar a favor de EL CLIENTE los siguientes servicios profesionales y comerciales: <i>${descripcionObjeto}</i>.</p>
+                
+                <p><b>SEGUNDA. HONORARIOS:</b> EL CLIENTE se obliga a pagar a EL PRESTADOR por concepto de honorarios totales la cantidad de <b>${honorariosFormateados} M.N.</b>, mismos que serán liquidados conforme al acuerdo alcanzado por las partes.</p>
+                
+                <p><b>TERCERA. CONFIDENCIALIDAD:</b> EL PRESTADOR se obliga a guardar estricto secreto profesional y confidencialidad respecto a la información proporcionada por EL CLIENTE durante el desarrollo y ejecución del servicio contratado.</p>
+                
+                <p><b>CUARTA. TERMINACIÓN ANTICIPADA:</b> Cualquiera de las partes podrá dar por terminado el presente contrato notificando por escrito con 15 días naturales de anticipación, estando obligado EL CLIENTE a liquidar los honorarios generados de forma proporcional hasta dicha fecha.</p>
+                
+                <p><b>QUINTA. JURISDICCIÓN:</b> Para la interpretación, cumplimiento y controversia que derive del presente contrato, las partes se someten expresamente a la jurisdicción y leyes aplicables de los tribunales de la ciudad de <b>${lugarDelContrato || "esta jurisdicción"}</b>, renunciando a cualquier otra que por razón de domicilio presente o futuro pudiere corresponderles.</p>
+                
+                <p>Leído que fue el presente instrumento y enteradas las partes de su contenido y alcance legal, lo firman de conformidad y por duplicado en la ciudad de <b>${lugarDelContrato || "____________________"}</b>, a los <b>${fechaFormateada}</b>.</p>
+                <br><br>
+                <table width="100%" style="border: none;">
+                    <tr>
+                        <td width="50%" align="center" style="border: none;">
+                            ______________________________________<br>
+                            <b>EL PRESTADOR</b><br>
+                            ${nombrePrestador}
+                        </td>
+                        <td width="50%" align="center" style="border: none;">
+                            ______________________________________<br>
+                            <b>EL CLIENTE</b><br>
+                            ${nombreCliente}
+                        </td>
+                    </tr>
+                </table>
+            `;
+            
+            document.getElementById("texto-final-contrato").innerHTML = estructuraHtmlContrato;
+            document.getElementById("resultado-contrato-box").style.display = "block";
+        }
+
+        // --- 6. GENERADOR DE PAGARÉS (CON REQUISITOS LGTOC) ---
+        function generarDocumentoPagare() {
+            var nombreAcreedor = document.getElementById("input-pagare-acreedor").value.toUpperCase();
+            var nombreDeudor = document.getElementById("input-pagare-deudor").value.toUpperCase();
+            var cantidadPrestamo = parseFloat(document.getElementById("input-pagare-cantidad").value);
+            var lugarDeCreacion = document.getElementById("input-pagare-lugar-creacion").value.toUpperCase();
+            
+            // Si el usuario deja vacío el lugar de pago, la ley indica que es el domicilio del suscriptor
+            var lugarDePago = document.getElementById("input-pagare-lugar-pago").value.toUpperCase();
+            if (!lugarDePago) {
+                lugarDePago = "EL DOMICILIO DEL SUSCRIPTOR";
+            }
+
+            var fechaCreacionIngresada = document.getElementById("input-pagare-fecha-creacion").value;
+            var fechaVencimientoIngresada = document.getElementById("input-pagare-fecha-vencimiento").value;
+            
+            var porcentajeInteres = document.getElementById("input-pagare-interes").value;
+            if (!porcentajeInteres) {
+                porcentajeInteres = "0";
+            }
+
+            if (!nombreAcreedor || !nombreDeudor || isNaN(cantidadPrestamo) || !fechaCreacionIngresada) {
+                alert("Faltan datos obligatorios para poder generar el Pagaré de forma válida.");
+                return;
+            }
+
+            var opcionesDeFormatoFecha = { day:'numeric', month:'long', year:'numeric'};
+            var textoFechaCreacion = new Date(fechaCreacionIngresada + "T00:00:00").toLocaleDateString('es-MX', opcionesDeFormatoFecha);
+            
+            // Lógica inteligente: Si no hay fecha de vencimiento, es pagadero "A la vista"
+            var textoFechaVencimiento = "";
+            if (fechaVencimientoIngresada) {
+                textoFechaVencimiento = "el día <b>" + new Date(fechaVencimientoIngresada + "T00:00:00").toLocaleDateString('es-MX', opcionesDeFormatoFecha) + "</b>";
+            } else {
+                textoFechaVencimiento = "<b>A LA VISTA</b>";
+            }
+
+            var formateadorMoneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+            var cantidadFormateada = formateadorMoneda.format(cantidadPrestamo);
+
+            var estructuraHtmlPagare = `
+                <h2 style="text-align: center; text-decoration: underline; margin-bottom: 20px;">P A G A R É</h2>
+                <p style="text-align: right; margin-bottom: 30px;"><b>BUENO POR: ${cantidadFormateada} M.N.</b></p>
+                
+                <p>En <b>${lugarDeCreacion || "_________________________"}</b>, con fecha de suscripción a <b>${textoFechaCreacion}</b>.</p>
+                
+                <p>Por medio de este documento mercantil y bajo la denominación explícita de <b>PAGARÉ</b>, me obligo incondicionalmente a pagar a la orden de <b>${nombreAcreedor}</b>, constituido en <b>${lugarDePago}</b>, precisamente ${textoFechaVencimiento}, la cantidad líquida y determinada de <b>${cantidadFormateada} M.N.</b>, valor que ha sido recibido por mi persona a mi entera satisfacción y provecho.</p>
+                
+                <p>De no verificarse el pago íntegro de la cantidad que este título de crédito ampara al momento de su vencimiento, causará intereses moratorios a razón del <b>${porcentajeInteres}% mensual</b> computable desde la fecha del incumplimiento y hasta su total liquidación, sometiéndome en caso de controversia a la jurisdicción de los tribunales competentes en estricto apego a la Ley General de Títulos y Operaciones de Crédito.</p>
+                
+                <br><br><br>
+                <div style="text-align:center;">
+                    ___________________________________________<br>
+                    <b>FIRMA DEL SUSCRIPTOR (DEUDOR)</b><br>
+                    ${nombreDeudor}
+                </div>
+            `;
+            
+            document.getElementById("texto-final-pagare").innerHTML = estructuraHtmlPagare;
+            document.getElementById("resultado-pagare-box").style.display = "block";
+        }
+
+        // --- 7. FUNCIONES GENÉRICAS DE COPIA E IMPRESIÓN ---
+        function copiarAlPortapapeles(idDelContenedor) {
+            var rangoDeSeleccion = document.createRange(); 
+            rangoDeSeleccion.selectNode(document.getElementById(idDelContenedor)); 
+            window.getSelection().removeAllRanges(); 
+            window.getSelection().addRange(rangoDeSeleccion);
+            
+            try { 
+                document.execCommand("copy"); 
+                alert("¡El texto legal ha sido copiado al portapapeles exitosamente!"); 
+            } catch(error) {
+                alert("Hubo un error al intentar copiar. Por favor, selecciona el texto manualmente.");
+            } 
+            window.getSelection().removeAllRanges();
+        }
+
+        function imprimirElemento(idDelContenedor) {
+            var contenidoParaImprimir = document.getElementById(idDelContenedor).innerHTML;
+            var ventanaImpresion = window.open('', '', 'height=800,width=800');
+            
+            ventanaImpresion.document.write('<html><head><title>Imprimir Documento - LexCronos</title>');
+            ventanaImpresion.document.write('<style>');
+            ventanaImpresion.document.write('body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.6; padding: 40px; }');
+            ventanaImpresion.document.write('h2, h3 { text-align: center; }');
+            ventanaImpresion.document.write('p { text-align: justify; }');
+            ventanaImpresion.document.write('</style>');
+            ventanaImpresion.document.write('</head><body>');
+            ventanaImpresion.document.write(contenidoParaImprimir);
+            ventanaImpresion.document.write('</body></html>');
+            
+            ventanaImpresion.document.close();
+            ventanaImpresion.focus();
+            
+            // Retraso ligero para permitir que la ventana cargue los estilos antes de imprimir
+            setTimeout(function(){ 
+                ventanaImpresion.print(); 
+                ventanaImpresion.close(); 
+            }, 300);
+        }
+
+        // --- 8. LÓGICA DE RUBROS, INTERESES Y UMAS ---
+        function verificarDistritoEdomex() { 
+            var valorSeleccionado = document.getElementById("select-autoridad").value;
+            var contenedorDistrito = document.getElementById("contenedor-distrito");
+            if (valorSeleccionado.includes("[_____]")) {
+                contenedorDistrito.style.display = "block";
+            } else {
+                contenedorDistrito.style.display = "none";
+            }
+        }
+
+        function mostrarInputManual() { 
+            var valorTasa = document.getElementById("select-tasa-interes").value;
+            var contenedorManual = document.getElementById("contenedor-tasa-manual");
+            if (valorTasa === "manual") {
+                contenedorManual.style.display = "block";
+            } else {
+                contenedorManual.style.display = "none";
+            }
+        }
+        
+        function calcularConversionUMA() {
+            const historialUmas = {
+                "2026": 117.31, 
+                "2025": 113.14, 
+                "2024": 108.57,
+                "2023": 103.74,
+                "2022": 96.22,
+                "2021": 89.62,
+                "2020": 86.88
+            };
+            
+            var cantidadIngresada = parseFloat(document.getElementById("input-cantidad-uma").value); 
+            var añoSeleccionado = document.getElementById("select-año-uma").value;
+            
+            if(isNaN(cantidadIngresada)) {
+                alert("Por favor, ingresa una cantidad numérica válida.");
+                return;
+            }
+            
+            var calculoFinal = cantidadIngresada * historialUmas[añoSeleccionado];
+            var formateadorMoneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+            
+            document.getElementById("valor-pesos-final").innerText = formateadorMoneda.format(calculoFinal);
+            document.getElementById("resultado-uma-box").style.display = "block";
+        }
+
+        function ejecutarCalculoIntereses() {
+            var capitalAdeudado = parseFloat(document.getElementById("input-capital").value);
+            var fechaDeIncumplimiento = new Date(document.getElementById("input-fecha-inicio").value + "T00:00:00");
+            var fechaDeCorte = new Date(document.getElementById("input-fecha-fin").value + "T00:00:00");
+            
+            if(isNaN(capitalAdeudado) || isNaN(fechaDeIncumplimiento.getTime()) || isNaN(fechaDeCorte.getTime())) {
+                alert("Por favor, completa todos los datos financieros y de fechas.");
+                return;
+            }
+            
+            var diasDeDiferencia = Math.floor((fechaDeCorte - fechaDeIncumplimiento) / (1000 * 60 * 60 * 24)); 
+            if(diasDeDiferencia < 0) {
+                alert("La fecha final de corte no puede ser anterior a la fecha inicial.");
+                return;
+            }
+            
+            var valorTasaSeleccionada = document.getElementById("select-tasa-interes").value;
+            var tasaDecimalAnual = 0;
+            
+            if (valorTasaSeleccionada === "manual") {
+                var tasaManualIngresada = parseFloat(document.getElementById("input-tasa-manual").value) / 100;
+                var periodoManual = document.getElementById("select-periodo-manual").value;
+                if (periodoManual === "mensual") {
+                    tasaDecimalAnual = tasaManualIngresada * 12;
+                } else {
+                    tasaDecimalAnual = tasaManualIngresada;
+                }
+            } else {
+                tasaDecimalAnual = parseFloat(valorTasaSeleccionada);
+            }
+            
+            var interesesGenerados = capitalAdeudado * (tasaDecimalAnual / 365) * diasDeDiferencia;
+            var formateadorMoneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+            
+            document.getElementById("monto-interes-final").innerText = formateadorMoneda.format(interesesGenerados);
+            
+            var detalleEstructural = `
+                Capital original reclamado: ${formateadorMoneda.format(capitalAdeudado)}<br>
+                Días de mora transcurridos: ${diasDeDiferencia}<br>
+                Tasa Anualizada Aplicada: ${(tasaDecimalAnual * 100).toFixed(2)}%
+            `;
+            
+            document.getElementById("detalle-calculo-interes").innerHTML = detalleEstructural;
+            document.getElementById("resultado-intereses-box").style.display = "block";
+            document.getElementById("btn-imprimir-intereses").style.display = "block";
+        }
+
+        function generarTextoRubro() {
+            var autoridadOriginal = document.getElementById("select-autoridad").value;
+            var nombreDistrito = document.getElementById("input-distrito").value.toUpperCase();
+            
+            var autoridadEstructurada = autoridadOriginal.replace("[_____]", nombreDistrito || "________");
+            
+            var nombreActor = document.getElementById("input-actor").value.toUpperCase(); 
+            var nombreDemandado = document.getElementById("input-demandado").value.toUpperCase();
+            var tipoJuicio = document.getElementById("input-juicio").value.toUpperCase(); 
+            var tituloDocumento = document.getElementById("input-documento").value.toUpperCase();
+            var numeroExpediente = document.getElementById("input-expediente").value.toUpperCase();
+            
+            if(!nombreActor || !nombreDemandado) {
+                alert("Faltan los nombres de las partes para poder generar el rubro.");
+                return;
+            }
+            
+            var estructuraHtmlRubro = `
+                <table width="100%" style="border: none;">
+                    <tr>
+                        <td align="right" style="border: none;">
+                            <b>${nombreActor}</b><br>
+                            <b>VS</b><br>
+                            <b>${nombreDemandado}</b><br>
+                            <b>JUICIO:</b> ${tipoJuicio}<br>
+                            <b>EXPEDIENTE:</b> ${numeroExpediente}<br>
+                            <b>ASUNTO:</b> ${tituloDocumento}
+                        </td>
+                    </tr>
+                </table>
+                <br><br>
+                <p style="text-align: left; margin:0;">
+                    <b>${autoridadEstructurada}</b><br>
+                    <b>P R E S E N T E.</b>
+                </p>
+            `;
+            
+            document.getElementById("texto-final-rubro").innerHTML = estructuraHtmlRubro;
+            document.getElementById("resultado-rubro-box").style.display = "block";
+        }
+
+        // Carga inicial del documento
         document.addEventListener("DOMContentLoaded", function() {
-            cargarOpcionesRecursos();
             cargarDatosLocal();
         });
     </script>
