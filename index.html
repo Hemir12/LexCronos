@@ -59,20 +59,30 @@
             transition: all 0.4s ease;
         }
         
+        /* --- BOTÓN DE TEMA ESTILO PREMIUM --- */
         .btn-tema {
             position: absolute;
             top: 25px;
             right: 25px;
-            background: none;
-            border: none;
-            font-size: 22px;
+            background-color: var(--fondo-input);
+            border: 1px solid var(--borde-suave);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             cursor: pointer;
+            color: var(--texto-secundario);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-tema:hover {
             color: var(--texto-principal);
-            transition: transform 0.2s;
         }
         
         .btn-tema:active { 
-            transform: scale(0.8); 
+            transform: scale(0.95); 
         }
 
         h1 {
@@ -383,7 +393,7 @@
 <body>
 
     <div class="contenedor">
-        <button class="btn-tema" onclick="alternarModoOscuro()" id="iconoTema">🌙</button>
+        <button class="btn-tema" onclick="alternarModoOscuro()" id="iconoTema">Modo Oscuro ⇄</button>
         
         <h1>LexCronos</h1>
         <p class="subtitulo">Suite Legal MX</p>
@@ -445,6 +455,7 @@
             <div class="aviso-legal-largo" style="margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px;">
                 <strong>🗓️ Nota de Actualización:</strong> El motor automático de días inhábiles está calibrado de manera exacta para los calendarios del año <strong>2026</strong>. Para cálculos de 2027 en adelante, el sistema continuará omitiendo los fines de semana de forma infinita, pero los días festivos y periodos vacacionales serán ajustados en la próxima actualización anual de calendarios judiciales.
             </div>
+        </section>
 
         <section id="seccion-contratos" class="tab-content">
             <div class="nota-informativa">
@@ -576,6 +587,12 @@
                     <option value="H. SALA CIVIL DEL TRIBUNAL SUPERIOR DE JUSTICIA DEL ESTADO DE MÉXICO">H. SALA CIVIL TSJEM</option>
                     <option value="H. SALA FAMILIAR DEL TRIBUNAL SUPERIOR DE JUSTICIA DEL ESTADO DE MÉXICO">H. SALA FAMILIAR TSJEM</option>
                     <option value="H. SALA PENAL DEL TRIBUNAL SUPERIOR DE JUSTICIA DEL ESTADO DE MÉXICO">H. SALA PENAL TSJEM</option>
+                </optgroup>
+                <optgroup label="🏛️ TLAXCALA – PODER JUDICIAL">
+                    <option value="C. JUEZ DE LO CIVIL DEL DISTRITO JUDICIAL DE [_____], TLAXCALA">C. JUEZ CIVIL [DISTRITO]</option>
+                    <option value="C. JUEZ DE LO FAMILIAR DEL DISTRITO JUDICIAL DE [_____], TLAXCALA">C. JUEZ FAMILIAR [DISTRITO]</option>
+                    <option value="C. JUEZ DE CONTROL Y DE JUICIO ORAL DEL DISTRITO JUDICIAL DE [_____], TLAXCALA">C. JUEZ DE CONTROL [DISTRITO]</option>
+                    <option value="H. SALA CIVIL-FAMILIAR DEL TRIBUNAL SUPERIOR DE JUSTICIA DE TLAXCALA">H. SALA CIVIL-FAMILIAR TSJT</option>
                 </optgroup>
             </select>
 
@@ -725,6 +742,13 @@
                 <p>C. Adolfo López Mateos s/n, La Mora, 55030 Ecatepec, Méx.</p>
                 <a href="https://maps.google.com/?q=Juzgados+Ecatepec,+La+Mora,+55030+Ecatepec" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
             </div>
+
+            <h3 style="color: var(--azul-acento); margin-top: 30px;">📍 Estado de Tlaxcala</h3>
+            <div class="tarjeta-directorio">
+                <h3>Ciudad Judicial de Tlaxcala</h3>
+                <p>Libramiento Instituto Politécnico Nacional No. 42, San Diego Metepec, 90110 Tlaxcala, Tlax.</p>
+                <a href="https://maps.app.goo.gl/hB4zBvA3x424aG4q6" target="_blank" class="btn-mapa">🗺️ Abrir en Mapa</a>
+            </div>
         </section>
 
         <section id="seccion-creditos" class="tab-content">
@@ -773,11 +797,11 @@
         // --- 2. FUNCIONES DE INTERFAZ Y LIMPIEZA ---
         function alternarModoOscuro() { 
             document.body.classList.toggle("modo-oscuro"); 
-            var icono = document.getElementById("iconoTema");
+            var btn = document.getElementById("iconoTema");
             if (document.body.classList.contains("modo-oscuro")) {
-                icono.innerHTML = "☀️";
+                btn.innerHTML = "Modo Claro ⇄";
             } else {
-                icono.innerHTML = "🌙";
+                btn.innerHTML = "Modo Oscuro ⇄";
             }
         }
 
